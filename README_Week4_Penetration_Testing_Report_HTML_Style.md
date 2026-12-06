@@ -24,7 +24,7 @@
 <tr><td><strong>Classification</strong></td><td>Confidential – Authorised Personnel Only</td></tr>
 </table>
 
-> ⚠️ **Authorisation and public-repository notice:** The source report describes the target as a simulated NetworkWalks training environment and states that testing was conducted with written authorisation. Never test systems without explicit written permission. This public README intentionally excludes patient identifiers, recovered passwords, individual employee salary records and named shareholder records. Keep the unredacted report and original evidence in an access-controlled location.
+> ⚠️ **Authorisation and public-repository notice:** The source report describes the target as a simulated NetworkWalks training environment and states that testing was conducted with written authorisation. Never test systems without explicit written permission. 
 
 ## 📑 Contents
 
