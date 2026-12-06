@@ -50,7 +50,8 @@
 | Programme/batch | B084B – NetworkWalks Cybersecurity Internship |
 | Authorisation period | 2 December 2026, for the documented testing engagement |
 
-I conducted a five-day black-box penetration test against the public-facing Mediroza General Hospital web application and patient portal as part of the B084B Cybersecurity Internship at NetworkWalks Cyber Academy. The assessment was conducted under the supervision of my trainer, Waquis Karim. Its objective was to assess the security of the portal and its supporting infrastructure from the perspective of an unauthenticated external attacker.
+I conducted a five-day black-box penetration test against the public-facing Mediroza General Hospital web application and patient portal as part of the B084B Cybersecurity Internship at NetworkWalks Cyber Academy. The assessment was conducted under the supervision of my trainer, Waqas Karim. 
+Its objective was to assess the security of the portal and its supporting infrastructure from the perspective of an unauthenticated external attacker.
 
 The assessment identified a chain of weaknesses that enabled access to patient reports and exposed a publicly accessible database backup. The testing progressed from website reconnaissance to an authentication bypass, recovery of three encrypted pathology reports and discovery of an unsecured SQL backup containing staff and shareholder information.
 
@@ -445,11 +446,11 @@ Individual shareholder records are withheld from this public repository.
 
 ### Appendix C – Disclaimer
 
-This document was produced by NetworkWalks Cyber Academy for educational purposes as part of a supervised penetration-testing training engagement.
+This report was prepared  following a five-day penetration-testing assessment conducted under the supervision of NetworkWalks Cyber Academy and trainer Waqas Karim as part of the B084B Cybersecurity Internship.
 
-The source report describes Mediroza General Hospital as a simulated environment owned and operated by NetworkWalks. It states that all testing was conducted with explicit written authorisation.
+The source report describes Mediroza General Hospital as a simulated environment. All testing was conducted with explicit written authorisation.
 
-The techniques, payloads and tools documented in the report must never be applied to any system without the explicit written permission of its owner.
+The techniques, payloads and tools documented in this report must never be applied to any system without the explicit written permission of its owner.This report was produced by NetworkWalks Cyber Academy for educational purposes as part of a supervised penetration-testing training engagement.
 
 ---
 
@@ -460,6 +461,7 @@ The techniques, payloads and tools documented in the report must never be applie
 **B084B – CYBERSECURITY INTERNSHIP**
 
 *Prepared by Brian Simpande | 5 December 2026*
+Link: https://www.linkedin.com/posts/brian-simpande_cybersecurity-penetrationtesting-ethicalhacking-ugcPost-7535147834321494016-RXZn/?utm_source=share&utm_medium=member_desktop&rcm=ACoAABkwfYkB1vhjVuRGmlZnr4RtusrFxPlRgiI 
 
 **🛡️ END OF REPORT**
 
