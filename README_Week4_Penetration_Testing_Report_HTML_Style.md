@@ -124,7 +124,6 @@ The assessment followed four stages:
 | `qpdf` | Decryption of PDFs after password recovery |
 | ExifTool | Document metadata analysis |
 | `wget` / browser | Retrieval of the exposed backup |
-| ChatGPT | Formatting raw SQL records for reporting |
 
 ### 2.4 Limitations
 
