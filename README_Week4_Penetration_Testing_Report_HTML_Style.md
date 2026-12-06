@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🛡️ PENETRATION TESTING ENGAGEMENT REPORT
+# 🛡️ PENETRATION TESTING REPORT
 
 **🎯 WEEK 4 | 🔐 CYBERSECURITY | 🎓 NETWORKWALKS**
 
@@ -50,7 +50,7 @@
 | Programme/batch | B084B – NetworkWalks Cybersecurity Internship |
 | Authorisation period | 2 December 2026, for the documented testing engagement |
 
-NetworkWalks Cyber Academy conducted a five-day black-box penetration test against the public-facing Mediroza General Hospital web application and patient portal. The objective was to assess the security of the portal and supporting infrastructure from the perspective of an unauthenticated external attacker.
+I conducted a five-day black-box penetration test against the public-facing Mediroza General Hospital web application and patient portal as part of the B084B Cybersecurity Internship at NetworkWalks Cyber Academy. The assessment was conducted under the supervision of my trainer, Waquis Karim. Its objective was to assess the security of the portal and its supporting infrastructure from the perspective of an unauthenticated external attacker.
 
 The assessment identified a chain of weaknesses that enabled access to patient reports and exposed a publicly accessible database backup. The testing progressed from website reconnaissance to an authentication bypass, recovery of three encrypted pathology reports and discovery of an unsecured SQL backup containing staff and shareholder information.
 
@@ -140,6 +140,7 @@ This section presents the findings in the order in which they were discovered. E
 ### 3.1 Milestone 1 – Initial Access
 
 **Objective:** Assess the website and retrieve the three confidential patient PDF laboratory reports held in the patient portal.
+<img width="969" height="545" alt="image" src="https://github.com/user-attachments/assets/9d7b7b73-dc81-47c3-a785-cf45fda34c4c" />
 
 #### 3.1.1 🔎 Open-Source Reconnaissance Revealed Hidden Directories
 
@@ -155,13 +156,15 @@ The `/patient/` directory was investigated first. The significance of `/old/` be
 
 **Evidence 1 – WHOIS lookup**
 
-![Figure 1 – WHOIS lookup](evidence/01-whois-lookup.png)
+<img width="969" height="483" alt="image" src="https://github.com/user-attachments/assets/513baa13-3bcd-4bb2-9c68-b45158fcfbe8" />
+
 
 *Figure 1: WHOIS lookup confirming domain registration details for medirozahospital.com.*
 
 **Evidence 2 – robots.txt**
 
-![Figure 2 – robots.txt output](evidence/02-robots-txt.png)
+<img width="969" height="484" alt="image" src="https://github.com/user-attachments/assets/48eafdc8-c387-49d5-800b-d8af342abf23" />
+
 
 *Figure 2: robots.txt disclosing the restricted directories /patient/, /staff/ and /old/.*
 
@@ -171,7 +174,7 @@ Browsing to `/patient/` revealed a Patient Portal login page inviting users to s
 
 **Evidence 3 – Patient portal**
 
-![Figure 3 – Patient portal login page](evidence/03-patient-portal-login.png)
+<img width="969" height="459" alt="image" src="https://github.com/user-attachments/assets/a62dfb6c-3d01-4409-8072-674ab85d6c2e" />
 
 *Figure 3: Mediroza Patient Portal login page, displaying an incorrect-password response during an initial test.*
 
@@ -183,13 +186,15 @@ During testing, a quotation mark entered in the username field caused the applic
 
 **Evidence 4 – Input testing**
 
-![Figure 4 – SQL injection input test](evidence/04-sql-injection-input.png)
+<img width="969" height="494" alt="image" src="https://github.com/user-attachments/assets/e4d9e42b-2ab8-4245-a444-0137f8f6216b" />
+
 
 *Figure 4: Testing the username field with a quotation mark to check for SQL injection.*
 
 **Evidence 5 – Database error**
 
-![Figure 5 – MySQL error response](evidence/05-mysql-error.png)
+<img width="969" height="505" alt="image" src="https://github.com/user-attachments/assets/74779c2a-94f9-4008-9c01-7592d53138f6" />
+
 
 *Figure 5: Raw MySQL error response confirming that the login field was vulnerable to SQL injection.*
 
@@ -199,7 +204,8 @@ Further testing confirmed that the login control could be bypassed without valid
 
 **Evidence 6 – Portal access**
 
-![Figure 6 – Authentication bypass result](evidence/06-authentication-bypass.png)
+<img width="969" height="509" alt="image" src="https://github.com/user-attachments/assets/14b5bd0a-45a5-4a05-9585-48ccccb0f859" />
+
 
 *Figure 6: The portal granting access and displaying three confidential patient laboratory reports after the authentication control was bypassed.*
 
@@ -214,14 +220,16 @@ After access was obtained, the three listed PDF laboratory reports were download
 This demonstrated that the login vulnerability could be used to retrieve patient health records.
 
 **Evidence 7 – Retrieved report**
+<img width="969" height="480" alt="image" src="https://github.com/user-attachments/assets/c31f6259-72e7-470e-bfb2-b41cf85eb9c6" />
 
-![Figure 7 – Redacted patient report](evidence/07-retrieved-report-redacted.png)
 
 *Figure 7: Redacted view of a retrieved report, demonstrating that patient pathology information was accessible through the compromised portal.*
 
 ### 3.2 Milestone 2 – Data Extraction and Cracking
 
 **Objective:** Recover the contents of all three password-protected PDF reports.
+<img width="969" height="545" alt="image" src="https://github.com/user-attachments/assets/3a9bfb44-04b5-4a70-a7d8-30dad7432962" />
+
 
 #### 3.2.1 🔒 Retrieved Reports Were Password-Protected – High
 
@@ -229,7 +237,7 @@ Each downloaded report was encrypted with a user-level password. Opening the fil
 
 **Evidence 8 – PDF password prompts**
 
-![Figure 8 – PDF password prompts](evidence/08-pdf-password-prompts.png)
+<img width="969" height="538" alt="image" src="https://github.com/user-attachments/assets/6fa17cc0-8dbf-447a-9fb2-e98378109c09" />
 
 *Figure 8: The three downloaded PDF reports prompting for passwords before they could be opened.*
 
@@ -241,25 +249,30 @@ The first report was recovered using the built-in top-100 password list. The sec
 
 **Evidence 9 – Hash extraction**
 
-![Figure 9 – PDF hash extraction](evidence/09-pdf-hash-extraction.png)
+<img width="969" height="477" alt="image" src="https://github.com/user-attachments/assets/173ffb84-6579-4ea4-8e8c-4f3df819109b" />
+
 
 *Figure 9: Extracting the password hash for the first patient report using the NetworkWalks Hash Calculator.*
 
 **Evidence 10 – Password cracker**
 
-![Figure 10 – Password cracker configuration](evidence/10-password-cracker.png)
+<img width="969" height="530" alt="image" src="https://github.com/user-attachments/assets/525afe49-7c8b-4547-a1d1-244dea1ab6a6" />
+
 
 *Figure 10: NetworkWalks Password Cracker configured with the extracted hash and built-in wordlist.*
 
 **Evidence 11 – Successful recovery**
 
-![Figure 11 – Password recovery result](evidence/11-password-recovery.png)
+<img width="969" height="511" alt="image" src="https://github.com/user-attachments/assets/60621142-21eb-4cbb-87d5-d2b1b95a3423" />
+
 
 *Figure 11: Successful password recovery for the first PDF report. The recovered password is not displayed in this public repository.*
 
 **Evidence 12 – Secondary hash extraction**
 
-![Figure 12 – Secondary hash extraction](evidence/12-secondary-hash-extraction.png)
+<img width="1727" height="372" alt="image" src="https://github.com/user-attachments/assets/4ed8b1fd-e883-4166-ace6-36967ff5f522" />
+
+
 
 *Figure 12: Secondary hash extraction used during recovery of the third PDF report.*
 
@@ -271,7 +284,7 @@ Patient-identifying and medical details are excluded from this public README.
 
 **Evidence 13 – Decrypted report**
 
-![Figure 13 – Redacted decrypted report](evidence/13-decrypted-report-redacted.png)
+<img width="969" height="511" alt="image" src="https://github.com/user-attachments/assets/f9c04fb8-acd8-44cc-8f6b-fbfa5139f881" />
 
 *Figure 13: Redacted view of a recovered PDF confirming access to patient pathology information.*
 
@@ -281,7 +294,8 @@ A decrypted copy of a recovered report was prepared using `qpdf` so that its doc
 
 **Evidence 14 – qpdf operation**
 
-![Figure 14 – qpdf decrypted copy](evidence/14-qpdf-decryption.png)
+<img width="969" height="514" alt="image" src="https://github.com/user-attachments/assets/fbad86e5-c9ae-44ab-828b-d818556dfe64" />
+
 
 *Figure 14: Using qpdf to prepare a decrypted copy of a recovered report for metadata analysis.*
 
@@ -297,7 +311,8 @@ This clue connected the document analysis to the directory identified during ini
 
 **Evidence 15 – Metadata analysis**
 
-![Figure 15 – Redacted metadata output](evidence/15-metadata-analysis-redacted.png)
+<img width="969" height="545" alt="image" src="https://github.com/user-attachments/assets/27d2672a-ffb6-4a41-b668-69235e7c927f" />
+
 
 *Figure 15: Redacted ExifTool output showing internal document metadata and a reference to the backup location.*
 
@@ -311,7 +326,8 @@ The file was downloaded for analysis during the authorised engagement.
 
 **Evidence 16 – Exposed backup directory**
 
-![Figure 16 – Backup directory listing](evidence/16-backup-directory.png)
+<img width="969" height="517" alt="image" src="https://github.com/user-attachments/assets/3ab8527a-80f8-4b6d-8bd3-ef8ad3f24dd2" />
+
 
 *Figure 16: Directory listing enabled on /old/, exposing a database backup file to unauthenticated visitors.*
 
